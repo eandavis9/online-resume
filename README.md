@@ -29,6 +29,35 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Dependency injection and service container
+
+This project now uses an [Inversify](https://github.com/inversify/InversifyJS) container to wire up
+services and repositories.  All bindings live in `infrastructure/ioc/container.ts` and unique
+symbols are defined in `infrastructure/ioc/types.ts`.
+
+The `services/factory.ts` helper continues to exist for backwards compatibility but it simply
+resolves instances from the central container.  Example usage in a server component:
+
+```ts
+import { createServices } from "@/services/factory";
+
+export default async function Page() {
+  const { profileService } = createServices();
+  const profile = await profileService.getProfile();
+  // …
+}
+```
+
+To install the two new packages you'll need to run:
+
+```bash
+npm install inversify reflect-metadata
+``` 
+
+Also make sure `experimentalDecorators`/`emitDecoratorMetadata` are enabled in `tsconfig.json`.
+
+---
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
